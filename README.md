@@ -1,26 +1,55 @@
-# Real-State-Price-ML
+# 🏠 Bangalore Real Estate Price Prediction
 
-Small demo app to predict Bangalore home prices.
 
-Server (Flask) lives in `server/`. Frontend static files are in `client/`.
+A full-stack web application that predicts real-estate prices in Bangalore, India, based on key features. This project uses a machine learning model trained on historical data, served via a Flask REST API, and consumed by a simple, clean web interface.
 
-Quick start (Windows PowerShell):
+<br>
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r server\requirements.txt
-python server\server.py
-```
+## ✨ Demo
 
-Server exposes the API under `/api/`:
-- GET /api/get_location_names -> returns JSON { locations: [...] }
-- POST /api/predict_home_price -> accepts JSON or form-data with fields `total_sqft`, `location`, `bhk`, `bath` and returns `{ estimated_price: <number> }`
+![Demo GIF or Screenshot of the App](https://i.imgur.com/v82F2gB.png) 
+*(**Note:** This is a placeholder image. Replace this with a screenshot or GIF of your `client/app.html` running.)*
 
-Notes:
-- Model artifacts are in `server/artifacts/` (pickled model). Only load trusted model files - pickle can execute code.
-- The client `client/app.js` calls `/api/*` endpoints so the Flask server now exposes those routes.
+<br>
 
-If you want, I can:
-- Add a small script to serve the `client/` directory (static) from Flask so you can open `http://127.0.0.1:5000/` and the UI will work without needing a separate static server.
-- Pin exact package versions in `requirements.txt` after you tell me which scikit-learn version the pickle requires.
+## 🚀 Features
+
+* **📈 Price Prediction:** Estimates the price (in Lakhs) of a property based on:
+    * Total Square Feet
+    * Number of Bathrooms
+    * Number of Bedrooms (BHK)
+    * Location
+* **🤖 ML Model:** A Linear Regression model trained on a cleaned and feature-engineered dataset.
+* **📡 REST API:** A Flask backend serves the model and location data via API endpoints.
+* **💻 Web Interface:** A simple HTML/CSS/JS frontend for user interaction.
+* **🧹 Data Processing:** The model training notebook (`model/Real-State-Price-ML.ipynb`) demonstrates a complete data science pipeline, including:
+    * Data loading and initial cleaning.
+    * Handling non-numeric values (e.g., "1000 - 1200 sqft").
+    * Feature engineering (e.g., creating `price_per_sqft`).
+    * Extensive outlier detection and removal based on domain knowledge (e.g., bathroom-to-BHK ratio, sqft-per-BHK).
+    * One-Hot Encoding for location features.
+
+<br>
+
+## 🛠️ Technology Stack
+
+* **Machine Learning:** Scikit-learn, Pandas, NumPy
+* **Backend:** Flask
+* **Frontend:** HTML, CSS, JavaScript (with jQuery)
+* **Data Science:** Jupyter Notebook
+
+<br>
+
+## 🏃‍♂️ How to Run
+
+Follow these steps to get the project running locally.
+
+### 1. Prerequisites
+* [Git](https://git-scm.com/)
+* [Python 3.x](https://www.python.org/downloads/)
+* `pip` (Python package installer)
+
+### 2. Clone the Repository
+```bash
+git clone [https://github.com/armanamreliya/real-state-price-ml.git](https://github.com/armanamreliya/real-state-price-ml.git)
+cd real-state-price-ml
