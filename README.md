@@ -7,8 +7,7 @@ A full-stack web application that predicts real-estate prices in Bangalore, Indi
 
 ## ✨ Demo
 
-![Demo GIF or Screenshot of the App](https://i.imgur.com/v82F2gB.png) 
-*(**Note:** This is a placeholder image. Replace this with a screenshot or GIF of your `client/app.html` running.)*
+![Demo GIF or Screenshot of the App](BHP_website.png) 
 
 <br>
 
